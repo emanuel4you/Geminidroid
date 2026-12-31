@@ -1,63 +1,70 @@
-# Geminidroid
+# 🛰️ Geminidroid
 
-**Geminidroid** is an Android application designed to seamlessly interface with **Dreambox** set-top boxes running Enigma2 / Gemini Project. It provides automatic network discovery, file sharing, remote control functionality, and device management.
+[![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple.svg)](https://kotlinlang.org/)
+[![Min SDK](https://img.shields.io/badge/Min%20SDK-19%20%28KitKat%29-blue.svg)](https://developer.android.com)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
----
-
-## ✨ Key Features
-
-* 📡 **Automatic Device Discovery (NSD/Zeroconf):** Automatically scans your local Wi-Fi network for available Dreambox set-top boxes using Network Service Discovery (`_gemini._tcp.`).
-* 📤 **File & Content Sharing:** Share single or multiple files (images, videos, audio tracks, PDFs) and URLs directly from any Android app's share menu to your Dreambox.
-* 🕹️ **Virtual Remote Control:** Full-featured soft D-Pad remote control supporting:
-  * Directional navigation (Up, Down, Left, Right, OK / Select)
-  * Dedicated function buttons (Power, Mute, Play/Pause, Exit)
-  * Enigma2 Color Buttons (Red, Green, Yellow, Blue)
-  * Volume control slider and real-time playback state updates
-  * Custom button keymaps fetched dynamically from the receiver (`getKeymap`)
-* 🎤 **Voice Commands & Soft Keyboard:** Send text or voice commands directly to your Dreambox via Android Speech Recognition and an integrated soft keyboard.
-* ⚙️ **Custom Receiver Management:** Manually add, edit, or delete Dreambox receivers by IP, DNS, or hostname, and set a primary target receiver.
+**Geminidroid** ist eine Android-Anwendung zur nahtlosen Steuerung und Interaktion mit **Dreambox** Set-Top-Boxen (Enigma2 / Gemini Project). Die App ermöglicht die automatische Geräte-Erkennung im Netzwerk, direkte Dateifreigabe über das Android-Teilen-Menü und eine virtuelle Fernbedienung.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## ✨ Hauptfunktionen
 
-* **Language:** Kotlin
-* **Architecture:** MVVM (ViewModel, LiveData, Repository)
-* **Local Persistence:** Room Database
-* **Networking:** Retrofit 2, OkHttp 3, Gson
-* **Discovery:** Android Network Service Discovery (NSD)
-* **UI Components:** ViewBinding, Material Components, RecyclerView, SwipeRefreshLayout
-
----
-
-## 📋 Requirements
-
-* **Android Device:** Android 4.4 (KitKat / API 19) or higher
-* **Receiver:** Dreambox / Enigma2 set-top box connected to the same local network
+| Funktion | Beschreibung |
+| :--- | :--- |
+| 📡 **Automatische Erkennung** | Findet Dreambox-Receiver im lokalen WLAN-Netzwerk automatisch via **NSD** (Network Service Discovery / `_gemini._tcp.`). |
+| 📤 **Datei- & Link-Freigabe** | Dateien (Bilder, Videos, Musik, PDFs) oder Web-Links direkt über das Android-Teilen-Menü an die Dreambox senden. |
+| 🕹️ **Virtuelle Fernbedienung** | Vollständiges Soft-DPAD mit Navigation, Lautstärkeregler, Farbtasten (Rot, Grün, Gelb, Blau) und Wiedergabesteuerung. |
+| 🎤 **Sprachsteuerung & Tastatur** | Texte oder Sprachbefehle per Android-Spracherkennung direkt an den Receiver übertragen. |
+| ⚙️ **Receiver-Verwaltung** | Manuelles Hinzufügen, Bearbeiten und Verwalten mehrerer Dreamboxen (IP, Hostname, DNS, Port, Ziel-Receiver). |
 
 ---
 
-## 🚀 Building & Installation
+## 🏗️ Architektur & Technologie-Stack
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/emanuel4you/Geminidroid.git
-   cd Geminidroid
-   ```
+Geminidroid ist nach modernen Android-Architekturstandards aufgebaut:
 
-2. **Build with Gradle:**
-   Using Java 11 JDK:
-   ```bash
-   JAVA_HOME=/path/to/jdk-11 ./gradlew assembleDebug
-   ```
-
-3. **Install on Device:**
-   ```bash
-   adb install app/build/outputs/apk/debug/geminidroid_2.0.0-debug.apk
-   ```
+* **Sprache:** Kotlin 1.5+
+* **Architektur:** MVVM (*Model-View-ViewModel*) mit Repository-Muster
+* **Datenbank:** Room Database (Lokale Speicherung von Receiver-Profilen)
+* **Netzwerk:** Retrofit 2, OkHttp 3 (Chunked File Uploads & REST-Kommunikation)
+* **Netzwerk-Erkennung:** Android Network Service Discovery (NSD / mDNS)
+* **UI & Components:** ViewBinding, Material Components, RecyclerView, SwipeRefreshLayout
 
 ---
 
-## 📄 License
+## 📱 Screenshots & Bedienung
 
-Distributed under the MIT License. See `LICENSE` for more information.
+* **Hauptansicht:** Automatisch gefundene & gespeicherte Dreambox-Receiver mit Swipe-to-Refresh.
+* **Fernbedienung (`RemoteActivity`):** D-Pad Steuerung, Farbknöpfe, Lautstärkeregler & Sprachassistent.
+* **Datei-Upload:** Fortschrittsanzeige in der Statusleiste mit Benachrichtigungen bei Fertigstellung.
+
+---
+
+## 🚀 Bauen & Installieren
+
+### Voraussetzungen
+* Android Studio / JDK 11
+* Android-Gerät oder Emulator (ab Android 4.4 / API 19)
+
+### Bauen über die Kommandozeile
+```bash
+# Repository klonen
+git clone https://github.com/emanuel4you/Geminidroid.git
+cd Geminidroid
+
+# Debug APK erstellen
+JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64 ./gradlew assembleDebug
+```
+
+### Installation auf dem Gerät
+```bash
+adb install app/build/outputs/apk/debug/geminidroid_2.0.0-debug.apk
+```
+
+---
+
+## 📝 Lizenz
+
+Dieses Projekt steht unter der [MIT Lizenz](LICENSE).
