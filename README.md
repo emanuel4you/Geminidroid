@@ -1,19 +1,39 @@
 # 🛰️ Geminidroid
 
-[![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
+[![Android](https://img.shields.io/badge/Platform-Android%20%7C%20Android%20TV-green.svg)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple.svg)](https://kotlinlang.org/)
 [![Min SDK](https://img.shields.io/badge/Min%20SDK-19%20%28KitKat%29-blue.svg)](https://developer.android.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Geminidroid** ist eine Android-Anwendung zur nahtlosen Steuerung und Interaktion mit **Dreambox** Set-Top-Boxen (Enigma2 / Gemini Project). Die App ermöglicht die automatische Geräte-Erkennung im Netzwerk, direkte Dateifreigabe über das Android-Teilen-Menü und eine virtuelle Fernbedienung.
+**Geminidroid** ist eine Android-Anwendung zur nahtlosen Steuerung und Interaktion mit **Dreambox** Set-Top-Boxen (Enigma2 / Gemini Project). Die App ermöglicht die automatische Geräte-Erkennung im Netzwerk, direkte Dateifreigabe über das Android-Teilen-Menü und eine virtuelle Fernbedienung. Sie unterstützt Smartphones, Tablets und Android TV.
 
-[Deutsch](#-hauptfunktionen) | [English](#-english-overview)
+[Deutsch](#-hauptfunktionen-deutsch) | [English](#-english-overview) | [Download APK](#-download-apk-smartphones-tablets--android-tv)
+
+---
+
+## 📦 Download APK (Smartphones, Tablets & Android TV)
+
+Pre-built APKs are automatically compiled via GitHub Actions for both old and new Android devices, as well as Android TV / Google TV.
+
+### 📥 APK Herunterladen (Deutsch)
+1. Gehe im GitHub-Repository oben auf den Reiter **[Actions](../../actions)**.
+2. Wähle den obersten (neuesten) erfolgreich ausgeführten Workflow-Lauf aus.
+3. Scrolle ganz nach unten zum Bereich **Artifacts** und klicke auf **`Geminidroid-APKs`**, um die gepackte APK herunterzuladen.
+4. Entpacke die ZIP-Datei und installiere die `.apk` auf deinem Smartphone, Tablet oder deiner Android TV Box.
+
+---
+
+### 📥 How to Download Pre-built APK (English)
+1. Open the **[Actions](../../actions)** tab at the top of this GitHub repository.
+2. Click on the latest successful workflow run.
+3. Scroll down to the **Artifacts** section at the bottom and click on **`Geminidroid-APKs`** to download the ZIP package.
+4. Extract the ZIP archive and install the `.apk` on your smartphone, tablet, or Android TV box.
 
 ---
 
 ## 🌍 English Overview
 
-**Geminidroid** is an Android application designed to control and interface with **Dreambox** set-top boxes (Enigma2 / Gemini Project).
+**Geminidroid** is an Android application designed to control and interface with **Dreambox** set-top boxes (Enigma2 / Gemini Project). Works on smartphones, tablets, and Android TV.
 
 ### ✨ Features (English)
 * 📡 **Automatic Device Discovery:** Scans the local Wi-Fi network for Dreambox receivers via **NSD** (`_gemini._tcp.`).
@@ -21,6 +41,7 @@
 * 🕹️ **Virtual Remote Control:** Full Soft D-Pad interface with direction controls, volume slider, color buttons (Red, Green, Yellow, Blue), and playback control.
 * 🎤 **Voice Commands & Keyboard Input:** Send text and voice commands using Android Speech Recognition.
 * ⚙️ **Receiver Management:** Add, edit, and manage multiple receivers (IP, Hostname, DNS, Port, Target box) backed by Room DB.
+* 📺 **Android TV Support:** Fully compatible with Android TV / Google TV devices without requiring touchscreen capabilities.
 
 ---
 
@@ -33,6 +54,7 @@
 | 🕹️ **Virtuelle Fernbedienung** | Vollständiges Soft-DPAD mit Navigation, Lautstärkeregler, Farbtasten (Rot, Grün, Gelb, Blau) und Wiedergabesteuerung. |
 | 🎤 **Sprachsteuerung & Tastatur** | Texte oder Sprachbefehle per Android-Spracherkennung direkt an den Receiver übertragen. |
 | ⚙️ **Receiver-Verwaltung** | Manuelles Hinzufügen, Bearbeiten und Verwalten mehrerer Dreamboxen (IP, Hostname, DNS, Port, Ziel-Receiver). |
+| 📺 **Android TV Unterstützung** | Auf Android TV & Google TV Boxen nutzbar (Touchscreen nicht erforderlich). |
 
 ---
 
