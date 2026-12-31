@@ -7,7 +7,23 @@
 
 **Geminidroid** ist eine Android-Anwendung zur nahtlosen Steuerung und Interaktion mit **Dreambox** Set-Top-Boxen (Enigma2 / Gemini Project). Die App ermöglicht die automatische Geräte-Erkennung im Netzwerk, direkte Dateifreigabe über das Android-Teilen-Menü und eine virtuelle Fernbedienung. Sie unterstützt Smartphones, Tablets und Android TV.
 
-[Deutsch](#-hauptfunktionen-deutsch) | [English](#-english-overview) | [Download APK](#-download-apk-smartphones-tablets--android-tv)
+[Deutsch](#-hauptfunktionen-deutsch) | [English](#-english-overview) | [Download APK](#-download-apk-smartphones-tablets--android-tv) | [iOS / Apple Info](#-plattform-kompatibilit%C3%A4t--ios--apple-iphone)
+
+---
+
+## 📱 Plattform-Kompatibilität & iOS / Apple iPhone
+
+| Plattform | Unterstützt? | Hinweistext |
+| :--- | :---: | :--- |
+| 🤖 **Android (Smartphones & Tablets)** | ✅ **Ja** | Vollständig unterstützt (ab Android 4.4 / KitKat bis Android 15+). |
+| 📺 **Android TV / Google TV** | ✅ **Ja** | Vollständig unterstützt (Steuerung ohne Touchscreen). |
+| 🍎 **Apple iOS (iPhone / iPad)** | ❌ **Nein** | Geminidroid ist eine reine Android-App. Android APKs können nicht auf iOS ausgeführt werden. |
+
+### ℹ️ Hinweis zu Apple iOS (Deutsch)
+Geminidroid ist eine native Android-Anwendung (geschrieben in Kotlin für die Android-Plattform). **Android APK-Dateien (`.apk`) sind technisch nicht mit Apple iPhones (`.ipa`) kompatibel.**
+
+### ℹ️ Note regarding Apple iOS (English)
+Geminidroid is a native Android application built in Kotlin. **Android APK files (`.apk`) cannot be installed or executed on Apple iOS / iPhones (`.ipa`).**
 
 ---
 
