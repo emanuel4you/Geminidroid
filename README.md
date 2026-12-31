@@ -5,7 +5,7 @@
 [![Min SDK](https://img.shields.io/badge/Min%20SDK-19%20%28KitKat%29-blue.svg)](https://developer.android.com)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Geminidroid** ist eine Android-Anwendung zur nahtlosen Steuerung und Interaktion mit **Dreambox** Set-Top-Boxen (Enigma2 / Gemini Project). Die App ermöglicht die automatische Geräte-Erkennung im Netzwerk, direkte Dateifreigabe über das Android-Teilen-Menü und eine virtuelle Fernbedienung. Sie unterstützt Smartphones, Tablets und Android TV.
+**Geminidroid** ist eine App zur Steuerung und Interaktion mit **Dreambox** Set-Top-Boxen (Enigma2 / Gemini Project). Die Android-Version unterstützt Smartphones, Tablets und Android TV; der native iOS-Port für iPhone und iPad befindet sich in `ios/`.
 
 [Deutsch](#-hauptfunktionen-deutsch) | [English](#-english-overview) | [Download APK](#-download-apk-smartphones-tablets--android-tv) | [iOS / Apple Info](#-plattform-kompatibilit%C3%A4t--ios--apple-iphone)
 
@@ -17,13 +17,13 @@
 | :--- | :---: | :--- |
 | 🤖 **Android (Smartphones & Tablets)** | ✅ **Ja** | Vollständig unterstützt (ab Android 4.4 / KitKat bis Android 15+). |
 | 📺 **Android TV / Google TV** | ✅ **Ja** | Vollständig unterstützt (Steuerung ohne Touchscreen). |
-| 🍎 **Apple iOS (iPhone / iPad)** | ❌ **Nein** | Geminidroid ist eine reine Android-App. Android APKs können nicht auf iOS ausgeführt werden. |
+| 🍎 **Apple iOS (iPhone / iPad)** | ✅ **Ja** | Native SwiftUI-App für Receiver-Verwaltung, Netzwerk-Erkennung und Fernbedienung. |
 
 ### ℹ️ Hinweis zu Apple iOS (Deutsch)
-Geminidroid ist eine native Android-Anwendung (geschrieben in Kotlin für die Android-Plattform). **Android APK-Dateien (`.apk`) sind technisch nicht mit Apple iPhones (`.ipa`) kompatibel.**
+Zusätzlich zur Android-App gibt es einen nativen iOS-Port in `ios/`. Die iOS-App verwendet SwiftUI und wird unabhängig von der Android-APK gebaut.
 
 ### ℹ️ Note regarding Apple iOS (English)
-Geminidroid is a native Android application built in Kotlin. **Android APK files (`.apk`) cannot be installed or executed on Apple iOS / iPhones (`.ipa`).**
+A native SwiftUI iOS app is available alongside the Android app in `ios/`. It is built separately from the Android APK.
 
 ---
 
@@ -49,7 +49,7 @@ Pre-built APKs are automatically compiled via GitHub Actions for both old and ne
 
 ## 🌍 English Overview
 
-**Geminidroid** is an Android application designed to control and interface with **Dreambox** set-top boxes (Enigma2 / Gemini Project). Works on smartphones, tablets, and Android TV.
+**Geminidroid** controls and interfaces with **Dreambox** set-top boxes (Enigma2 / Gemini Project). The Android version supports phones, tablets, and Android TV; a native iOS port for iPhone and iPad is available in `ios/`.
 
 ### ✨ Features (English)
 * 📡 **Automatic Device Discovery:** Scans the local Wi-Fi network for Dreambox receivers via **NSD** (`_gemini._tcp.`).
@@ -71,6 +71,8 @@ Pre-built APKs are automatically compiled via GitHub Actions for both old and ne
 | 🎤 **Sprachsteuerung & Tastatur** | Texte oder Sprachbefehle per Android-Spracherkennung direkt an den Receiver übertragen. |
 | ⚙️ **Receiver-Verwaltung** | Manuelles Hinzufügen, Bearbeiten und Verwalten mehrerer Dreamboxen (IP, Hostname, DNS, Port, Ziel-Receiver). |
 | 📺 **Android TV Unterstützung** | Auf Android TV & Google TV Boxen nutzbar (Touchscreen nicht erforderlich). |
+
+Die iOS-App bietet Receiver-Erkennung über Bonjour, manuelle Receiver-Verwaltung, Fernbedienung, Lautstärke-/Statusabfrage, Tastatur- und URL-Versand sowie Datei-Uploads über die iOS-Dateiauswahl. Eine iOS-Share-Extension und Spracherkennung sind derzeit noch nicht enthalten.
 
 ---
 
@@ -113,6 +115,18 @@ JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64 ./gradlew assembleDebug
 ```bash
 adb install app/build/outputs/apk/debug/geminidroid_2.0.0-debug.apk
 ```
+
+### iOS-App bauen
+
+Auf einem Mac mit Xcode `ios/Geminidroid.xcodeproj` öffnen und die App auf einem iPhone oder Simulator starten. Der Simulator-Build über die Kommandozeile:
+
+```bash
+xcodebuild -project ios/Geminidroid.xcodeproj -scheme Geminidroid \
+  -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  CODE_SIGNING_ALLOWED=NO build
+```
+
+Beim ersten Zugriff muss der lokale Netzwerkzugriff erlaubt werden. Die iOS-App kommuniziert wie die Android-App per HTTP mit Receivern im lokalen Netzwerk.
 
 ---
 
