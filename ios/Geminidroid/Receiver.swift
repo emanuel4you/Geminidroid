@@ -1,5 +1,10 @@
 import Foundation
 
+enum SharedStorage {
+    static let suiteName = "group.com.ihad.geminidroid.shared"
+    static let receiversKey = "savedReceivers"
+}
+
 struct Receiver: Codable, Identifiable, Hashable {
     var id: UUID = UUID()
     var name: String

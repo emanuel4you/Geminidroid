@@ -6,6 +6,7 @@ struct RemoteView: View {
     @Environment(\.dismiss) private var dismiss
     let receiver: Receiver
 
+    @StateObject private var voiceRecorder = VoiceCommandRecorder()
     @State private var status = ReceiverStatus()
     @State private var requestError: String?
     @State private var keyboardText = ""
@@ -61,6 +62,23 @@ struct RemoteView: View {
                         }
                     }
                     keyboard
+                    Button {
+                        toggleVoiceInput()
+                    } label: {
+                        Label(
+                            voiceRecorder.isRecording ? "Befehl beenden" :
+                                (voiceRecorder.isRecognizing ? "Befehl wird erkannt …" : "Sprachbefehl"),
+                            systemImage: voiceRecorder.isRecording ? "mic.fill" : "mic"
+                        )
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(voiceRecorder.isRecognizing && !voiceRecorder.isRecording)
+                    if voiceRecorder.isRecording {
+                        Text("Höre zu …")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .padding()
             }
@@ -86,7 +104,24 @@ struct RemoteView: View {
                     }
                 }
             }
-            .onDisappear { statusTask?.cancel() }
+            .onDisappear {
+                statusTask?.cancel()
+                voiceRecorder.stop()
+            }
+            .onChange(of: voiceRecorder.transcript) { transcript in
+                guard !transcript.isEmpty else { return }
+                Task {
+                    do {
+                        let language = Locale.current.localizedString(forIdentifier: Locale.current.identifier) ?? "English"
+                        try await api.sendVoiceCommand(transcript, language: language, to: receiver)
+                    } catch {
+                        requestError = error.localizedDescription
+                    }
+                }
+                .onChange(of: voiceRecorder.errorMessage) { message in
+                    if let message { requestError = message }
+                }
+            }
             .fileImporter(
                 isPresented: $showingFilePicker,
                 allowedContentTypes: [.item],
@@ -190,6 +225,20 @@ struct RemoteView: View {
                 try await api.sendKey(key, to: receiver)
             } catch {
                 requestError = error.localizedDescription
+            }
+        }
+    }
+
+    private func toggleVoiceInput() {
+        if voiceRecorder.isRecording {
+            voiceRecorder.finish()
+        } else {
+            Task {
+                do {
+                    try await voiceRecorder.start()
+                } catch {
+                    requestError = error.localizedDescription
+                }
             }
         }
     }

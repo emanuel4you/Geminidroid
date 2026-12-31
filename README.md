@@ -72,7 +72,7 @@ Pre-built APKs are automatically compiled via GitHub Actions for both old and ne
 | ⚙️ **Receiver-Verwaltung** | Manuelles Hinzufügen, Bearbeiten und Verwalten mehrerer Dreamboxen (IP, Hostname, DNS, Port, Ziel-Receiver). |
 | 📺 **Android TV Unterstützung** | Auf Android TV & Google TV Boxen nutzbar (Touchscreen nicht erforderlich). |
 
-Die iOS-App bietet Receiver-Erkennung über Bonjour, manuelle Receiver-Verwaltung, Fernbedienung, Lautstärke-/Statusabfrage, Tastatur- und URL-Versand sowie Datei-Uploads über die iOS-Dateiauswahl. Eine iOS-Share-Extension und Spracherkennung sind derzeit noch nicht enthalten.
+Die iOS-App bietet Receiver-Erkennung über Bonjour, manuelle Receiver-Verwaltung, Fernbedienung, Lautstärke-/Statusabfrage, Tastatur- und URL-Versand, Spracherkennung sowie Datei-Uploads über Dateiauswahl und iOS-Share-Extension. Die Share-Extension verwendet dieselben Receiver, die in der iOS-App gespeichert wurden.
 
 ---
 
@@ -127,6 +127,8 @@ xcodebuild -project ios/Geminidroid.xcodeproj -scheme Geminidroid \
 ```
 
 Beim ersten Zugriff muss der lokale Netzwerkzugriff erlaubt werden. Die iOS-App kommuniziert wie die Android-App per HTTP mit Receivern im lokalen Netzwerk.
+
+Für die App-Group-Synchronisierung der gespeicherten Receiver muss in der Apple Developer-Konfiguration die Gruppe `group.com.ihad.geminidroid.shared` für App und Share-Extension aktiviert werden.
 
 ---
 

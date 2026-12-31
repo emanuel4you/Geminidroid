@@ -28,6 +28,10 @@ struct DreamboxAPI {
         try await post(["type": "url", "text": text.replacingOccurrences(of: "\n", with: "")], to: receiver)
     }
 
+    func sendVoiceCommand(_ text: String, language: String, to receiver: Receiver) async throws {
+        try await post(["type": "voice", "text": text, "lang": language], to: receiver)
+    }
+
     func sendKeyboardText(_ text: String, keymap: String, to receiver: Receiver) async throws {
         for character in text {
             guard let key = KeyboardKeymap.event(for: character, keymap: keymap) else {

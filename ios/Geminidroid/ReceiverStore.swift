@@ -7,7 +7,8 @@ final class ReceiverStore: NSObject, ObservableObject {
     @Published var isScanning = false
     @Published var errorMessage: String?
 
-    private let storageKey = "savedReceivers"
+    private let storageKey = SharedStorage.receiversKey
+    private let sharedDefaults = UserDefaults(suiteName: SharedStorage.suiteName) ?? .standard
     private let browser = NetServiceBrowser()
     private var services: [NetService] = []
     private var scanTimeout: DispatchWorkItem?
@@ -15,9 +16,13 @@ final class ReceiverStore: NSObject, ObservableObject {
     override init() {
         super.init()
         browser.delegate = self
-        if let data = UserDefaults.standard.data(forKey: storageKey),
+        if let data = sharedDefaults.data(forKey: storageKey),
            let receivers = try? JSONDecoder().decode([Receiver].self, from: data) {
             saved = receivers
+        } else if let data = UserDefaults.standard.data(forKey: storageKey),
+                  let receivers = try? JSONDecoder().decode([Receiver].self, from: data) {
+            saved = receivers
+            sharedDefaults.set(data, forKey: storageKey)
         }
     }
 
@@ -69,7 +74,7 @@ final class ReceiverStore: NSObject, ObservableObject {
 
     private func persist() {
         do {
-            UserDefaults.standard.set(try JSONEncoder().encode(saved), forKey: storageKey)
+            sharedDefaults.set(try JSONEncoder().encode(saved), forKey: storageKey)
         } catch {
             errorMessage = "Receiver konnten nicht gespeichert werden: \(error.localizedDescription)"
         }

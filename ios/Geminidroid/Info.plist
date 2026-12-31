@@ -18,6 +18,10 @@
     <true/>
     <key>NSLocalNetworkUsageDescription</key>
     <string>Geminidroid sucht Dreambox-Receiver im lokalen Netzwerk und verbindet sich mit ihnen.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Geminidroid verwendet das Mikrofon, um Sprachbefehle für die Dreambox aufzunehmen.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Geminidroid wandelt gesprochene Fernbedienungsbefehle in Text um.</string>
     <key>NSBonjourServices</key>
     <array>
         <string>_geminireceive._tcp</string>
