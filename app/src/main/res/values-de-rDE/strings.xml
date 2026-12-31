@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Geminidroid</string>
+    <string name="ok">OK</string>
+    <string name="error">Fehler</string>
+    <string name="network_error">Netzwerk Fehler</string>
+    <string name="rescan">Erneut verbinden</string>
+    <string name="scan">Nach Dreamboxen suchen…</string>
+    <string name="nobox">Keine Dreambox gefunden!</string>
+    <string name="upload_file">%d%%</string>
+    <string name="upload_files">%d%% Datei %s von %d</string>
+    <string name="upload_completed">erledigt!</string>
+
+    <plurals name="sent_files">
+        <item quantity="one">%d Datei zur Dreambox gesendet</item>
+        <item quantity="other">%d Dateien zur Dreambox gesendet</item>
+    </plurals>
+
+    <plurals name="sending_files">
+        <item quantity="one">Sende %d Datei zur Dreambox…</item>
+        <item quantity="other">Sende %d Dateien zur Dreambox…</item>
+    </plurals>
+
+    <!--
+    <string name="sent_file">1 Datei zur Dreambox gesendet</string>
+    <string name="sent_files">%d Dateien zur Dreambox gesendet</string>
+    <string name="sending_file">Sende 1 Datei zur Dreambox…</string>
+    <string name="sending_files">Sende %d Dateien zur Dreambox…</string>
+    -->
+
+    <string name="dreambox_voice_prombt">Sag es der Dreambox…</string>
+    <string name="gemini_user">Gemini-Benutzer</string>
+    <string name="service_name">Name</string>
+    <string name="service_host">Host</string>
+    <string name="service_port">Port</string>
+    <string name="service_save">Speichern</string>
+    <string name="service_delete">Löschen</string>
+    <string name="add_static_user_dreambox">add static user dreambox</string>
+    <string name="add_new_dreambox_profile">Dreambox Profil hinzufügen</string>
+    <string name="edit_dreambox_profile">Dreambox Profil bearbeiten</string>
+    <string name="no_valid_address">\"%s\" ist keine gültige Netzwerkadresse!</string>
+    <string name="default_dreambox">als Standard-Ziel setzen</string>
+</resources>

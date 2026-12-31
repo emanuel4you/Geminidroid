@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".RemoteActivity" >
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonMute"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/ButtonRed"
+        app:layout_constraintStart_toStartOf="@+id/DpadView"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/ic_volume_off_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonVoice"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintEnd_toStartOf="@+id/ButtonPower"
+        app:layout_constraintStart_toEndOf="@+id/ButtonMute"
+        app:layout_constraintTop_toTopOf="@+id/ButtonPower"
+        app:srcCompat="@drawable/ic_baseline_mic_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonPower"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonMute"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="@+id/ButtonMute"
+        app:layout_constraintEnd_toEndOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_power_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonExit"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonPower"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/DpadView"
+        app:layout_constraintStart_toStartOf="@+id/DpadView"
+        app:layout_constraintTop_toBottomOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_baseline_reply_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonPlay"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonExit"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/DpadView"
+        app:layout_constraintTop_toBottomOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_play_pause_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonKeyboard"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonExit"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/DpadView"
+        app:layout_constraintTop_toBottomOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_baseline_keyboard_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonRed"
+        style="@style/RemoteButton"
+        android:layout_width="70dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toStartOf="@id/ButtonMute"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_red"
+        android:hapticFeedbackEnabled="true"
+        android:longClickable="true"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/DpadView"
+        app:layout_constraintStart_toStartOf="@+id/DpadView"
+        app:layout_constraintTop_toBottomOf="@+id/ButtonMute" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonGreen"
+        style="@style/RemoteButton"
+        android:layout_width="70dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_marginStart="48dp"
+        android:layout_toEndOf="@id/ButtonRed"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_green"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/DpadView"
+        app:layout_constraintEnd_toStartOf="@+id/ButtonYellow"
+        app:layout_constraintStart_toEndOf="@+id/ButtonRed"
+        app:layout_constraintTop_toBottomOf="@+id/ButtonPower" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonYellow"
+        style="@style/RemoteButton"
+        android:layout_width="70dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_marginEnd="48dp"
+        android:layout_toEndOf="@id/ButtonGreen"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_yellow"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/DpadView"
+        app:layout_constraintEnd_toStartOf="@+id/ButtonBlue"
+        app:layout_constraintStart_toEndOf="@+id/ButtonGreen"
+        app:layout_constraintTop_toBottomOf="@+id/ButtonPower" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonBlue"
+        style="@style/RemoteButton"
+        android:layout_width="70dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonYellow"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_blue"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/DpadView"
+        app:layout_constraintEnd_toEndOf="@+id/DpadView"
+        app:layout_constraintTop_toBottomOf="@+id/ButtonPower"
+        app:layout_constraintVertical_bias="0.493" />
+
+    <com.ihad.geminidroid.widget.SoftDpad
+        android:id="@+id/DpadView"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:background="@drawable/shadow_rounded"
+        android:translationZ="6dp"
+        android:verticalScrollbarPosition="defaultPosition"
+        android:visibility="visible"
+        app:elevation="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.494"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.527"
+        app:shapeAppearanceOverlay="@style/roundedSoftDpad" />
+
+    <com.ihad.geminidroid.widget.ListenerEditText
+        android:id="@+id/keyboardText"
+        android:layout_width="1dp"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        android:imeOptions="actionDone"
+        android:inputType="text"
+        android:text=""
+        android:textCursorDrawable="@drawable/color_cursor"
+        android:textSize="8sp"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="MissingClass,SmallSp" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonAudio"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonExit"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintStart_toStartOf="@+id/DpadView"
+        app:layout_constraintTop_toTopOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_baseline_audiotrack_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonMenu"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonExit"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintEnd_toEndOf="@+id/DpadView"
+        app:layout_constraintTop_toTopOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_baseline_menu_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonBouquet"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonExit"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="@+id/DpadView"
+        app:layout_constraintStart_toStartOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_baseline_bouquet_24" />
+
+    <com.ihad.geminidroid.widget.RemoteButton
+        android:id="@+id/ButtonPvr"
+        style="@style/RemoteButton"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="false"
+        android:layout_toEndOf="@id/ButtonExit"
+        android:adjustViewBounds="true"
+        android:background="@drawable/button_key_grey"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="@+id/DpadView"
+        app:layout_constraintEnd_toEndOf="@+id/DpadView"
+        app:srcCompat="@drawable/ic_baseline_video_library_24" />
+
+    <ProgressBar
+        android:id="@+id/VolumeBar"
+        style="?android:attr/progressBarStyle"
+        android:layout_width="65dp"
+        android:layout_height="65dp"
+        android:indeterminateOnly="false"
+        android:max="100"
+        android:progress="10"
+        android:progressDrawable="@drawable/volume_progress"
+        app:layout_constraintBottom_toBottomOf="@+id/ButtonMute"
+        app:layout_constraintEnd_toEndOf="@+id/ButtonMute"
+        app:layout_constraintStart_toStartOf="@+id/ButtonMute"
+        app:layout_constraintTop_toTopOf="@+id/ButtonMute" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

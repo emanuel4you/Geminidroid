@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">Geminidroid</string>
+    <string name="ok">OK</string>
+    <string name="error">Error</string>
+    <string name="network_error">Network Error</string>
+    <string name="scan">Search for Dreamboxes…</string>
+    <string name="rescan">Rescan</string>
+    <string name="nobox">No Dreambox found!</string>
+    <string name="upload_file">%d%%</string>
+    <string name="upload_files">%d%% file %s from %d</string>
+    <string name="upload_completed">Done!</string>
+
+    <plurals name="sent_files">
+        <item quantity="one">Sent %d file to Dreambox</item>
+        <item quantity="other">Sent %d files to Dreambox</item>
+    </plurals>
+
+    <plurals name="sending_files">
+        <item quantity="one">Sending %d file to Dreambox…</item>
+        <item quantity="other">Sending %d files to Dreambox…</item>
+    </plurals>
+
+    <!--
+    <string name="sent_file">Sent 1 file to Dreambox</string>
+    <string name="sent_files">Sent %d files to Dreambox</string>
+    <string name="sending_file">Sending 1 file to Dreambox…</string>
+    <string name="sending_files">Sending %d files to Dreambox…</string>
+    -->
+    <string name="dreambox_voice_prombt">Tell it to Dreambox…</string>
+    <string name="gemini_user">Gemini-user</string>
+    <string name="default_ip" translatable="false">192.168.2.104</string>
+    <string name="default_port" translatable="false">9190</string>
+    <string name="service_name">Name</string>
+    <string name="service_host">Host</string>
+    <string name="service_port">Port</string>
+    <string name="service_save">save</string>
+    <string name="service_delete">delete</string>
+    <string name="add_static_user_dreambox">add static user dreambox</string>
+    <string name="add_new_dreambox_profile">Add new Dreambox profile</string>
+    <string name="edit_dreambox_profile">Edit Dreambox profile</string>
+    <string name="no_valid_address">\"%s\" is no valid Network address!</string>
+    <string name="default_dreambox">as default target</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="dpad_drag_timeout">250</integer>
+    <!--
+    <integer name="dpad_drag_radius">10</integer>
+    <integer name="dpad_vibrate_time">40</integer>
+    -->
+</resources>

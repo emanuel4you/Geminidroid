@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<item android:drawable="@drawable/key_red_sel" android:state_pressed="true"/>
+	<item android:drawable="@drawable/key_red_sel" android:state_selected="true"/>
+	<!--<item android:drawable="@drawable/key_red_shadow"/>-->
+	<item android:drawable="@drawable/key_red"/>
+	<!--<item>
+		<layer-list>
+			<item android:right="1dp" android:top="1dp">
+				<shape>
+					<corners android:radius="26dp" />
+					<solid android:color="@color/remote_gray" />
+				</shape>
+			</item>
+			<item android:bottom="2dp" android:right="2dp">
+				<shape>
+					<gradient android:angle="-45"
+						android:endColor="@color/remote_red" android:startColor="@color/remote_red_sel" />
+					<stroke android:width="1dp" android:color="@color/remote_red_sel" />
+					<corners android:radius="25dp" />
+					<padding android:bottom="10dp" android:left="10dp"
+						android:right="10dp" android:top="10dp" />
+				</shape>
+			</item>
+		</layer-list>
+	</item>-->
+</selector>
