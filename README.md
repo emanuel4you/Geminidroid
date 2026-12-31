@@ -7,9 +7,24 @@
 
 **Geminidroid** ist eine Android-Anwendung zur nahtlosen Steuerung und Interaktion mit **Dreambox** Set-Top-Boxen (Enigma2 / Gemini Project). Die App ermöglicht die automatische Geräte-Erkennung im Netzwerk, direkte Dateifreigabe über das Android-Teilen-Menü und eine virtuelle Fernbedienung.
 
+[Deutsch](#-hauptfunktionen) | [English](#-english-overview)
+
 ---
 
-## ✨ Hauptfunktionen
+## 🌍 English Overview
+
+**Geminidroid** is an Android application designed to control and interface with **Dreambox** set-top boxes (Enigma2 / Gemini Project).
+
+### ✨ Features (English)
+* 📡 **Automatic Device Discovery:** Scans the local Wi-Fi network for Dreambox receivers via **NSD** (`_gemini._tcp.`).
+* 📤 **File & Content Sharing:** Send media files (photos, videos, audio, PDFs) or web URLs directly from Android's native share menu to your Dreambox.
+* 🕹️ **Virtual Remote Control:** Full Soft D-Pad interface with direction controls, volume slider, color buttons (Red, Green, Yellow, Blue), and playback control.
+* 🎤 **Voice Commands & Keyboard Input:** Send text and voice commands using Android Speech Recognition.
+* ⚙️ **Receiver Management:** Add, edit, and manage multiple receivers (IP, Hostname, DNS, Port, Target box) backed by Room DB.
+
+---
+
+## ✨ Hauptfunktionen (Deutsch)
 
 | Funktion | Beschreibung |
 | :--- | :--- |
@@ -21,50 +36,48 @@
 
 ---
 
-## 🏗️ Architektur & Technologie-Stack
+## 🏗️ Architektur & Technologie-Stack / Tech Stack
 
-Geminidroid ist nach modernen Android-Architekturstandards aufgebaut:
-
-* **Sprache:** Kotlin 1.5+
-* **Architektur:** MVVM (*Model-View-ViewModel*) mit Repository-Muster
-* **Datenbank:** Room Database (Lokale Speicherung von Receiver-Profilen)
-* **Netzwerk:** Retrofit 2, OkHttp 3 (Chunked File Uploads & REST-Kommunikation)
-* **Netzwerk-Erkennung:** Android Network Service Discovery (NSD / mDNS)
+* **Sprache / Language:** Kotlin 1.5+
+* **Architektur / Architecture:** MVVM (*Model-View-ViewModel*) mit Repository-Muster
+* **Datenbank / Database:** Room Database (Lokale Speicherung von Receiver-Profilen)
+* **Netzwerk / Networking:** Retrofit 2, OkHttp 3 (Chunked File Uploads & REST-Kommunikation)
+* **Netzwerk-Erkennung / Discovery:** Android Network Service Discovery (NSD / mDNS)
 * **UI & Components:** ViewBinding, Material Components, RecyclerView, SwipeRefreshLayout
 
 ---
 
-## 📱 Screenshots & Bedienung
+## 📱 Screenshots & Bedienung / Usage
 
-* **Hauptansicht:** Automatisch gefundene & gespeicherte Dreambox-Receiver mit Swipe-to-Refresh.
-* **Fernbedienung (`RemoteActivity`):** D-Pad Steuerung, Farbknöpfe, Lautstärkeregler & Sprachassistent.
-* **Datei-Upload:** Fortschrittsanzeige in der Statusleiste mit Benachrichtigungen bei Fertigstellung.
+* **Hauptansicht / Main Screen:** Automatisch gefundene & gespeicherte Dreambox-Receiver mit Swipe-to-Refresh.
+* **Fernbedienung / Remote (`RemoteActivity`):** D-Pad Steuerung, Farbknöpfe, Lautstärkeregler & Sprachassistent.
+* **Datei-Upload / Upload:** Fortschrittsanzeige in der Statusleiste mit Benachrichtigungen bei Fertigstellung.
 
 ---
 
-## 🚀 Bauen & Installieren
+## 🚀 Bauen & Installieren / Build & Install
 
-### Voraussetzungen
+### Voraussetzungen / Prerequisites
 * Android Studio / JDK 11
-* Android-Gerät oder Emulator (ab Android 4.4 / API 19)
+* Android-Gerät oder Emulator (ab Android 4.4 / API 19+)
 
-### Bauen über die Kommandozeile
+### Bauen über die Kommandozeile / Building from CLI
 ```bash
-# Repository klonen
+# Repository klonen / Clone repository
 git clone https://github.com/emanuel4you/Geminidroid.git
 cd Geminidroid
 
-# Debug APK erstellen
+# Debug APK erstellen / Build Debug APK
 JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64 ./gradlew assembleDebug
 ```
 
-### Installation auf dem Gerät
+### Installation auf dem Gerät / Install on Device
 ```bash
 adb install app/build/outputs/apk/debug/geminidroid_2.0.0-debug.apk
 ```
 
 ---
 
-## 📝 Lizenz
+## 📝 Lizenz / License
 
-Dieses Projekt steht unter der [MIT Lizenz](LICENSE).
+Dieses Projekt steht unter der [MIT Lizenz](LICENSE) / Distributed under the MIT License.
