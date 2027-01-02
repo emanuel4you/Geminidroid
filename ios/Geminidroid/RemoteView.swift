@@ -118,9 +118,9 @@ struct RemoteView: View {
                         requestError = error.localizedDescription
                     }
                 }
-                .onChange(of: voiceRecorder.errorMessage) { message in
-                    if let message { requestError = message }
-                }
+            }
+            .onChange(of: voiceRecorder.errorMessage) { message in
+                if let message { requestError = message }
             }
             .fileImporter(
                 isPresented: $showingFilePicker,
