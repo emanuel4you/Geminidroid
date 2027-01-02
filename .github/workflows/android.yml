@@ -36,6 +36,26 @@ jobs:
           chmod +x gradlew
           ./gradlew testDebugUnitTest assembleDebug
 
+          ci_keystore="$RUNNER_TEMP/geminidroid-ci.jks"
+          keytool -genkeypair -noprompt \
+            -keystore "$ci_keystore" \
+            -storepass ci-test-password \
+            -keypass ci-test-password \
+            -alias geminidroid-ci \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 1 \
+            -dname "CN=Geminidroid CI"
+          ANDROID_KEYSTORE_PATH="$ci_keystore" \
+            ANDROID_KEYSTORE_PASSWORD=ci-test-password \
+            ANDROID_KEY_ALIAS=geminidroid-ci \
+            ANDROID_KEY_PASSWORD=ci-test-password \
+            ./gradlew assembleRelease
+
+          release_apk="$(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*-release.apk' -print -quit)"
+          test -n "$release_apk"
+          "$ANDROID_HOME/build-tools/30.0.3/apksigner" verify --verbose "$release_apk"
+
           mkdir -p dist
           debug_apk="$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
           test -n "$debug_apk"
